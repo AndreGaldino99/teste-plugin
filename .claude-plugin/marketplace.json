@@ -1,0 +1,14 @@
+{
+  "name": "teste-plugin-marketplace",
+  "description": "Marketplace do protótipo Teste Plugin.",
+  "owner": {
+    "name": "Teste Plugin"
+  },
+  "plugins": [
+    {
+      "name": "teste-plugin",
+      "source": "./plugins/teste-plugin",
+      "description": "Uma skill de demonstração para validar a instalação no Claude Code."
+    }
+  ]
+}
