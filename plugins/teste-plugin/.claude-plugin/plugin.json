@@ -1,0 +1,8 @@
+{
+  "name": "teste-plugin",
+  "description": "Uma skill de demonstração para validar a instalação no Claude Code.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Teste Plugin"
+  }
+}
