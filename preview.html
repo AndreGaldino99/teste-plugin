@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste Plugin · Instalação no Claude</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 8vh 1.25rem 2rem; }
+    main { max-width: 34rem; margin: auto; }
+    p { line-height: 1.6; }
+    label { display: block; font-weight: 600; margin-bottom: .5rem; }
+    form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    input { flex: 1 1 17rem; min-width: 0; }
+    input, button, .install { border: 1px solid GrayText; border-radius: .45rem; padding: .65rem .8rem; font: inherit; }
+    button { cursor: pointer; }
+    .install { display: inline-block; background: #7b3a22; border-color: #7b3a22; color: white; text-decoration: none; font-weight: 600; }
+    .install:hover { background: #642c19; }
+    .install[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teste Plugin</h1>
+    <p>Informe o repositório público do marketplace para testar a instalação no Claude Desktop pelo Chrome.</p>
+    <label for="repository">URL do repositório no GitHub</label>
+    <form id="setup">
+      <input id="repository" name="repository" type="url" required spellcheck="false" value="https://github.com/AndreGaldino99/teste-plugin">
+      <button type="submit">Preparar link</button>
+    </form>
+    <p id="status" role="status"></p>
+    <a class="install" id="install" hidden>Usar no Claude</a>
+  </main>
+  <script>
+    const form = document.querySelector('#setup');
+    const repository = document.querySelector('#repository');
+    const install = document.querySelector('#install');
+    const status = document.querySelector('#status');
+
+    repository.addEventListener('input', () => {
+      install.hidden = true;
+      install.removeAttribute('href');
+      status.textContent = '';
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const match = repository.value.trim().match(/^https:\/\/github\.com\/([a-z0-9-]+)\/([a-z0-9_.-]+)\/?$/i);
+      const repoName = match?.[2].replace(/\.git$/i, '');
+      if (!repoName || repoName === '.' || repoName === '..') {
+        status.textContent = 'Use o endereço HTTPS de um repositório GitHub no formato github.com/usuario/repositorio.';
+        return;
+      }
+
+      const marketplace = `https://github.com/${match[1]}/${repoName}`;
+      const deepLink = new URL('claude://claude.ai/customize/plugins/new');
+      deepLink.searchParams.set('marketplace', marketplace);
+      deepLink.searchParams.set('plugin', 'teste-plugin');
+      install.href = deepLink.href;
+      install.hidden = false;
+      status.textContent = 'Link preparado. Clique em Usar no Claude e confirme a abertura do aplicativo no navegador.';
+      install.focus();
+    });
+  </script>
+</body>
+</html>
